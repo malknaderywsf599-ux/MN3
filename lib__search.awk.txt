@@ -1,0 +1,9 @@
+# بحث بالكلمات داخل الفقرات (الفقرة = أسطر بينها سطر فاضي). يطبع: درجة<TAB>نص
+function norm(s){ s=tolower(s); gsub(/،|؟|؛|[.,?!:;()"\/-]/," ",s); return s }
+function stem(w){ sub(/^ال/,"",w); return w }
+BEGIN{ RS=""; FS="\n"
+  split("ما هي هو هم في من على عن ماذا يا the is are what of to and",sw," "); for(i in sw) S[sw[i]]=1
+  n=split(norm(q),a," "); for(i=1;i<=n;i++){ t=stem(a[i]); if(length(t)>2 && !(t in S) && !(a[i] in S)) Q[t]=1 } }
+{ m=split(norm($0),w," "); s=0; delete seen
+  for(i=1;i<=m;i++){ t=stem(w[i]); if((t in Q)&&!(t in seen)){ seen[t]=1; s++ } }
+  if(s>0){ x=$0; gsub(/[\t\n]+/," ",x); print s "\t" x } }
